@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Razer Firefly V2",
+    "img": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80",
+    "desc": "Професійний RGB коврик для миші. Водонепроникна поверхня, точне відстеження. Розмір: 355 x 255 мм.",
+    "price": 1299
+  },
+  {
+    "id": 2,
+    "name": "SteelSeries QcK Heavy",
+    "img": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",
+    "desc": "Товстий тканинний коврик для точного контролю. Розмір: 450 x 400 мм.",
+    "price": 899
+  },
+  {
+    "id": 3,
+    "name": "Logitech G840 XL",
+    "img": "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=800&q=80",
+    "desc": "Коврик великого розміру для повного покриття стола. Розмір: 900 x 400 мм.",
+    "price": 1499
+  },
+  {
+    "id": 4,
+    "name": "HyperX Fury S Pro",
+    "img": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80",
+    "desc": "Швидкісний коврик зі спеціальним покриттям. Розмір: 500 x 420 мм.",
+    "price": 799
+  },
+  {
+    "id": 5,
+    "name": "Corsair MM350 PRO",
+    "img": "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80",
+    "desc": "Антиковзна гумова основа, стійке до зносу покриття. Розмір: 930 x 400 мм.",
+    "price": 1199
+  },
+  {
+    "id": 6,
+    "name": "ASUS ROG Sheath",
+    "img": "https://images.unsplash.com/photo-1541140532154-b024d705b90a?auto=format&fit=crop&w=800&q=80",
+    "desc": "Елітний коврик з логотипом ROG. Водостійка поверхня. Розмір: 900 x 440 мм.",
+    "price": 1699
+  }
+]

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAMING MATS EGORIKA</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(180deg, rgba(255, 77, 77, 0.9) 0%, rgba(40, 0, 0, 0.95) 100%);
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(255, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover;
+      opacity: 0.2;
+    }
+
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ffcc00;
+      font-size: 3.5rem;
+      margin: 0.5rem 0;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+      position: relative;
+      letter-spacing: 2px;
+    }
+
+    .tagline {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      color: #ffcc00;
+      margin: 0.5rem 0 1.5rem;
+      text-align: center;
+      position: relative;
+      font-weight: 500;
+    }
+
+    nav {
+      margin-top: 1rem;
+      position: relative;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: all 0.3s;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 77, 77, 0.5);
+    }
+
+    nav a:hover {
+      background: #ff5555;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+    }
+
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      padding: 3rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .product {
+      background: linear-gradient(145deg, #1e1e2e, #2a2a3e);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      padding: 1.8rem;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: 2px solid rgba(255, 77, 77, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,77,77,0.1) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .product:hover::before {
+      opacity: 1;
+    }
+
+    .product:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 15px 40px rgba(255, 77, 77, 0.3);
+      border-color: #ff5555;
+    }
+
+    .circle-image {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 1.5rem;
+      border: 4px solid #ff5555;
+      box-shadow: 0 0 25px rgba(255, 77, 77, 0.5);
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .product:hover .circle-image {
+      border-color: #ffcc00;
+      box-shadow: 0 0 35px rgba(255, 204, 0, 0.6);
+      transform: rotate(5deg);
+    }
+
+    .circle-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .product:hover .circle-image img {
+      transform: scale(1.1);
+    }
+
+    .product h3 {
+      font-size: 1.5rem;
+      color: #ffcc00;
+      margin: 0.5rem 0;
+      min-height: 3rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ff5555;
+      margin: 1rem 0;
+      background: linear-gradient(45deg, #ff5555, #ffcc00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .specs {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin: 0.5rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .spec {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+    }
+
+    /* modal */
+    #product-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: linear-gradient(145deg, #1a1a2e, #2a2a3e);
+      padding: 2.5rem;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      position: relative;
+      animation: slideUp 0.4s;
+      border: 3px solid #ff5555;
+      box-shadow: 0 0 40px rgba(255, 77, 77, 0.4);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-content img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 1.5rem;
+      border: 2px solid #ff5555;
+      box-shadow: 0 0 20px rgba(255, 77, 77, 0.3);
+    }
+
+    .modal-content h3 {
+      font-size: 2rem;
+      color: #ffcc00;
+      margin: 0.5rem 0;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    }
+
+    .modal-content p {
+      color: #ccc;
+      line-height: 1.6;
+      margin: 1rem 0;
+    }
+
+    .modal-content button {
+      background: linear-gradient(45deg, #ff5555, #ff8800);
+      color: white;
+      border: none;
+      padding: 14px 35px;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      margin: 10px 5px;
+      transition: all 0.3s;
+      width: 45%;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .modal-content button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(255, 85, 85, 0.5);
+    }
+
+    .modal-content .buy-btn {
+      background: linear-gradient(45deg, #00cc66, #00aa44);
+    }
+
+    .modal-content .buy-btn:hover {
+      box-shadow: 0 5px 20px rgba(0, 204, 102, 0.5);
+    }
+
+    .modal-content .price {
+      font-size: 2.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid #ff5555;
+      font-size: 1.5rem;
+      color: #ff5555;
+      cursor: pointer;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+
+    .close-btn:hover {
+      background: #ff5555;
+      color: white;
+      transform: rotate(90deg);
+    }
+
+    /* Футер */
+    footer {
+      background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+      color: #ffcc00;
+      text-align: center;
+      padding: 2.5rem;
+      margin-top: 4rem;
+      font-size: 0.9rem;
+      border-top: 3px solid #ff5555;
+    }
+
+    .social-icons {
+      margin: 1rem 0;
+    }
+
+    .social-icons a {
+      color: #ffcc00;
+      margin: 0 10px;
+      font-size: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #ff5555;
+    }
+
+    .feature {
+      background: rgba(255, 77, 77, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      margin: 30px auto;
+      max-width: 800px;
+      text-align: center;
+      border: 1px solid rgba(255, 77, 77, 0.3);
+    }
+
+    .feature h3 {
+      color: #ffcc00;
+      margin-bottom: 10px;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+  <h1>GAMING MATS EGORIKA</h1>
+  <div class="tagline">Професійні коврики для миші для перемог у іграх!</div>
+  <nav>
+    <a href="#catalog"><i class="fas fa-gamepad"></i> Каталог</a>
+    <a href="#features"><i class="fas fa-star"></i> Переваги</a>
+    <a href="#contact"><i class="fas fa-headset"></i> Підтримка</a>
+  </nav>
+</header>
+
+<div class="feature" id="features">
+  <h3><i class="fas fa-bolt"></i> Чому обирають наші коврики?</h3>
+  <p>Висока точність сенсора • Антиковзне покриття • Оптимальне тертя • Довговічність</p>
+</div>
+
+<section id="catalog" class="catalog">
+
+  <div class="product" onclick="openModal('Razer Firefly V2','https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80','Професійний RGB коврик для миші з підсвіткою Chroma. Водонепроникна поверхня, точне відстеження. Розмір: 355 x 255 мм.',1299)">
+    <div class="circle-image">
+      <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Razer Firefly V2">
+    </div>
+    <h3>Razer Firefly V2</h3>
+    <div class="specs">
+      <span class="spec">RGB</span>
+      <span class="spec">Тверда</span>
+      <span class="spec">XL</span>
+    </div>
+    <p class="price">1 299 ₴</p>
+  </div>
+
+  <div class="product" onclick="openModal('SteelSeries QcK Heavy','https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80','Товстий тканинний коврик для точного контролю. Оптимізований для оптичних та лазерних мишей. Розмір: 450 x 400 мм.',899)">
+    <div class="circle-image">
+      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="SteelSeries QcK Heavy">
+    </div>
+    <h3>SteelSeries QcK Heavy</h3>
+    <div class="specs">
+      <span class="spec">Тканина</span>
+      <span class="spec">6мм</span>
+      <span class="spec">XXL</span>
+    </div>
+    <p class="price">899 ₴</p>
+  </div>
+
+  <div class="product" onclick="openModal('Logitech G840','https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80','Коврик великого розміру для повного покриття стола. Низьке тертя, висока стабільність. Розмір: 900 x 400 мм.',1499)">
+    <div class="circle-image">
+      <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Logitech G840">
+    </div>
+    <h3>Logitech G840 XL</h3>
+    <div class="specs">
+      <span class="spec">Тканина</span>
+      <span class="spec">3мм</span>
+      <span class="spec">Розкладний</span>
+    </div>
+    <p class="price">1 499 ₴</p>
+  </div>
+
+  <div class="product" onclick="openModal('HyperX Fury S Pro','https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80','Швидкісний коврик зі спеціальним покриттям. Ідеальний для шутерів та MOBA ігор. Розмір: 500 x 420 мм.',799)">
+    <div class="circle-image">
+      <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="HyperX Fury S Pro">
+    </div>
+    <h3>HyperX Fury S Pro</h3>
+    <div class="specs">
+      <span class="spec">Швидкісний</span>
+      <span class="spec">4мм</span>
+      <span class="spec">Чорний</span>
+    </div>
+    <p class="price">799 ₴</p>
+  </div>
+
+  <div class="product" onclick="openModal('Corsair MM350','https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80','Антиковзна гумова основа, стійке до зносу покриття. Розмір: 930 x 400 мм.',1199)">
+    <div class="circle-image">
+      <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Corsair MM350">
+    </div>
+    <h3>Corsair MM350 PRO</h3>
+    <div class="specs">
+      <span class="spec">Гумова</span>
+      <span class="spec">Антиковз</span>
+      <span class="spec">Premium</span>
+    </div>
+    <p class="price">1 199 ₴</p>
+  </div>
+
+  <div class="product" onclick="openModal('ASUS ROG Sheath','https://images.unsplash.com/photo-1541140532154-b024d705b90a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80','Елітний коврик з логотипом ROG. Водостійка поверхня, підкладка з натуральної гуми. Розмір: 900 x 440 мм.',1699)">
+    <div class="circle-image">
+      <img src="https://images.unsplash.com/photo-1541140532154-b024d705b90a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="ASUS ROG Sheath">
+    </div>
+    <h3>ASUS ROG Sheath</h3>
+    <div class="specs">
+      <span class="spec">ROG</span>
+      <span class="spec">Елітний</span>
+      <span class="spec">Шкіра</span>
+    </div>
+    <p class="price">1 699 ₴</p>
+  </div>
+
+</section>
+
+<!-- modal -->
+<div id="product-modal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <img id="modal-img">
+    <h3 id="modal-title"></h3>
+    <p id="modal-desc"></p>
+    <div class="specs" style="justify-content: center; margin: 15px 0;">
+      <span class="spec">🎮 Геймерський</span>
+      <span class="spec">⚡ Висока точність</span>
+      <span class="spec">💎 Довговічний</span>
+    </div>
+    <p class="price"><span id="modal-price"></span> ₴</p>
+    <button class="buy-btn" onclick="buyProduct()"><i class="fas fa-shopping-cart"></i> Купити зараз</button>
+    <button onclick="addToCart()"><i class="fas fa-plus"></i> В кошик</button>
+  </div>
+</div>
+
+<footer id="contact">
+  <h3>GAMING MATS EGORIKA</h3>
+  <p>Твоя перевага в кожному кліку!</p>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-discord"></i></a>
+    <a href="#"><i class="fab fa-telegram"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-twitch"></i></a>
+  </div>
+  <p>© 2024 GAMING MATS EGORIKA. Усі права захищені.</p>
+  <p><i class="fas fa-headset"></i> Підтримка геймерів: support@gaming-mats.ua | <i class="fas fa-phone"></i> +380 98 765 4321</p>
+  <p><i class="fas fa-map-marker-alt"></i> м. Київ, вул. Геймерська, 13</p>
+</footer>
+
+<script>
+let currentProduct = null;
+let cart = [];
+
+function openModal(name, img, desc, price) {
+  currentProduct = { name, img, desc, price };
+  document.getElementById('modal-title').textContent = name;
+  document.getElementById('modal-img').src = img;
+  document.getElementById('modal-img').alt = name;
+  document.getElementById('modal-desc').textContent = desc;
+  document.getElementById('modal-price').textContent = price;
+  document.getElementById('product-modal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('product-modal').style.display = 'none';
+  document.body.style.overflow = 'auto';
+  currentProduct = null;
+}
+
+function addToCart() {
+  if (currentProduct) {
+    cart.push(currentProduct);
+    alert(`🎮 "${currentProduct.name}" додано до кошика!\nЦіна: ${currentProduct.price} ₴\n\nУ кошику: ${cart.length} товар(ів)`);
+    updateCartCounter();
+    closeModal();
+  }
+}
+
+function buyProduct() {
+  if (currentProduct) {
+    const confirmBuy = confirm(`🛒 Оформлення покупки\n\nТовар: ${currentProduct.name}\nЦіна: ${currentProduct.price} ₴\n\nПідтвердити покупку?`);
+    if (confirmBuy) {
+      alert(`✅ Дякуємо за покупку!\nТовар "${currentProduct.name}" буде відправлений протягом 24 годин.\n\nНаш менеджер зв'яжеться з вами!`);
+      cart.push(currentProduct);
+      updateCartCounter();
+      closeModal();
+    }
+  }
+}
+
+function updateCartCounter() {
+  const cartBtn = document.querySelector('nav a:nth-child(1)');
+  if (cartBtn && cart.length > 0) {
+    cartBtn.innerHTML = `<i class="fas fa-shopping-cart"></i> Кошик (${cart.length})`;
+  }
+}
+
+// Закриваємо модалку по кліку на затемнення
+document.getElementById('product-modal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeModal();
+  }
+});
+
+// Закриваємо по Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeModal();
+  }
+});
+
+// Ефект паралакса для header
+window.addEventListener('scroll', function() {
+  const scrolled = window.pageYOffset;
+  const header = document.querySelector('header');
+  header.style.backgroundPositionY = -(scrolled * 0.5) + 'px';
+});
+</script>
+
+</body>
+</html>

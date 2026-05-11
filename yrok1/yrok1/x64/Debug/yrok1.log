@@ -1,0 +1,2 @@
+﻿  msin.cpp
+F:\CODES\yrok1\yrok1\msin.cpp(11,5): error C2146: syntax error: missing ';' before identifier 'setlocale'

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <title>літери у реченні</title>
+</head>
+<body>
+  <p id="out"></p>
+  <script>
+    let s = "Якщо в житті немає  задоволення, то має бути хоч якийсь сенс. Найкращий спосіб мучити своїх ворогів — завжди бути в хорошому настрої."
+    let big=0, small=0
+    for(let i=0;i<s.length;i++){
+      let c = s[i]
+      if(c>='А' && c<='Я') big++   
+      else if(c>='а' && c<='я') small++   
+    }
+    document.getElementById("out").innerText = "Великі: "+big+", Малі: "+small
+  </script>
+</body>
+</html>

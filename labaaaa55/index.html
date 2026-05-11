@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAMING MATS EGORIKA</title>
+  <!-- вставляй свої стилі звідси або окремим файлом -->
+  <style>
+    /* ... скопіюй сюди CSS з твого попереднього файлу ... */
+    /* Для скорочення відповіді CSS опущено, використай свій існуючий */
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <h1>GAMING MATS EGORIKA</h1>
+    <div class="tagline">Професійні коврики для миші для перемог у іграх!</div>
+    <nav>
+      <a href="#catalog" id="catalog-link"><i class="fas fa-gamepad"></i> Каталог</a>
+      <a href="#features"><i class="fas fa-star"></i> Переваги</a>
+      <a href="#contact" id="cart-link"><i class="fas fa-shopping-cart"></i> Кошик (0)</a>
+    </nav>
+  </header>
+
+  <section id="catalog" class="catalog">
+    <!-- Тут динамічно з'являться товари -->
+  </section>
+
+  <!-- modal -->
+  <div id="product-modal" style="display:none;">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">×</button>
+      <img id="modal-img">
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <p class="price"><span id="modal-price"></span> ₴</p>
+      <button class="buy-btn" onclick="buyProduct()"><i class="fas fa-shopping-cart"></i> Купити зараз</button>
+      <button onclick="addToCart()"><i class="fas fa-plus"></i> В кошик</button>
+    </div>
+  </div>
+
+  <footer id="contact">
+    <h3>GAMING MATS EGORIKA</h3>
+    <p>© 2024 GAMING MATS EGORIKA. Усі права захищені.</p>
+  </footer>
+
+<script>
+let currentProduct = null;
+
+// Відкриваємо модалку із переданим товаром
+function openModal(name, img, desc, price, id) {
+  currentProduct = { id, name, img, desc, price };
+  document.getElementById('modal-title').textContent = name;
+  document.getElementById('modal-img').src = img;
+  document.getElementById('modal-desc').textContent = desc;
+  document.getElementById('modal-price').textContent = price;
+  document.getElementById('product-modal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('product-modal').style.display = 'none';
+  document.body.style.overflow = 'auto';
+  currentProduct = null;
+}
+
+// Оновлюємо лічильник кошика зверху (отримуємо з сервера)
+async function updateCartCounter() {
+  try {
+    const res = await fetch('/cart');
+    const cart = await res.json();
+    const totalItems = cart.reduce((s, it) => s + (it.qty||1), 0);
+    document.getElementById('cart-link').innerHTML = `<i class="fas fa-shopping-cart"></i> Кошик (${totalItems})`;
+  } catch (e) {
+    console.error('Cart update failed', e);
+  }
+}
+
+// Додаємо товар у кошик (POST /cart)
+async function addToCart() {
+  if (!currentProduct) return;
+  try {
+    const res = await fetch('/cart', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: currentProduct.id, qty: 1 })
+    });
+    const data = await res.json();
+    if (data.success) {
+      alert(`"${currentProduct.name}" додано до кошика`);
+      updateCartCounter();
+      closeModal();
+    } else {
+      alert('Не вдалося додати в кошик');
+    }
+  } catch (e) {
+    alert('Помилка мережі');
+    console.error(e);
+  }
+}
+
+// Купити зараз -> POST /purchase
+async function buyProduct() {
+  if (!currentProduct) return;
+  const ok = confirm(`Підтвердити покупку ${currentProduct.name} за ${currentProduct.price} ₴?`);
+  if (!ok) return;
+  try {
+    // Спочатку додаємо в кошик поточний товар (щоб сервер знав), потім оформляємо покупку
+    await fetch('/cart', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: currentProduct.id, qty: 1 })
+    });
+
+    const res = await fetch('/purchase', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customer: 'Клієнт', note: 'Швидке оформлення' })
+    });
+    const data = await res.json();
+    if (data.success) {
+      alert('✅ Покупка оформлена. Дякуємо!\nСума: ' + data.receipt.total + ' ₴');
+      updateCartCounter();
+      closeModal();
+    } else {
+      alert('Не вдалося оформити покупку');
+    }
+  } catch (e) {
+    alert('Помилка мережі при оформленні');
+    console.error(e);
+  }
+}
+
+// Завантажуємо товари з сервера і рендеримо каталог
+async function loadProducts() {
+  try {
+    const res = await fetch('/products');
+    const products = await res.json();
+    const catalog = document.getElementById('catalog');
+    catalog.innerHTML = '';
+    products.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'product';
+      div.innerHTML = `
+        <div class="circle-image">
+          <img src="${p.img}" alt="${p.name}">
+        </div>
+        <h3>${p.name}</h3>
+        <div class="specs">
+          <span class="spec">Геймерський</span>
+          <span class="spec">Преміум</span>
+        </div>
+        <p class="price">${p.price} ₴</p>
+      `;
+      div.addEventListener('click', () => openModal(p.name, p.img, p.desc, p.price, p.id));
+      catalog.appendChild(div);
+    });
+  } catch (e) {
+    console.error('Failed to load products', e);
+    document.getElementById('catalog').innerHTML = '<p>Не вдалось завантажити товари.</p>';
+  }
+}
+
+// Ініціалізація
+window.addEventListener('load', () => {
+  loadProducts();
+  updateCartCounter();
+});
+
+// Закрити модалку при натисканні на затемнення
+document.getElementById('product-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Закрити по Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>

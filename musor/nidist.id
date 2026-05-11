@@ -1,0 +1,11 @@
+[Volume Id]
+DistributionGUID={78A91FA3-1934-4784-8542-D76D43AC93B1}
+DistPackageGUID={6751EAF0-0E06-45D4-9732-1EA721DAAC03}
+DistributionVersion=14.0
+DistributionType=Application
+DistributionLanguage=9,7
+Volume=1
+TotalNumberOfVolumesInDistribution=1
+ExePath=setup.exe
+UpdateInfoFile=Supportfiles\updateInfo.xml
+MD5ChecksumFile=Supportfiles\dist_md5_1.xml

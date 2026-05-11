@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>просто</title>
+</head>
+<body>
+  <select id="s"></select>
+  <button onclick="go()">показати id</button>
+  <p id="out"></p>
+
+  <script>
+    let a = [
+      {id:1,name:"пункт 1"},
+      {id:2,name:"пункт 2"},
+      {id:3,name:"пункт 3"}
+    ]
+
+    let sel = document.getElementById("s")
+    for(let i=0;i<a.length;i++){
+      let o = document.createElement("option")
+      o.text = a[i].name
+      o.value = a[i].id
+      sel.add(o)
+    }
+
+    function go(){
+      document.getElementById("out").innerText = sel.value
+    }
+  </script>
+</body>
+</html>
